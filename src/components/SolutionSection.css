@@ -1,0 +1,176 @@
+:root {
+  --problem-bg: hsl(0, 80%, 99%); /* Off-white with a blush/warm tint */
+  --problem-text-primary: #1c1917; /* Deep Neutral (Stone 900) */
+  --problem-text-accent: #b91c1c; /* Strong Accent Red (Red 700) */
+  
+  /* Card and Icon Variables */
+  --problem-card-bg-start: #881337; /* Dark Wine (Rose 900) */
+  --problem-card-bg-end: #4c0519;   /* Deepest Rose (Rose 950) */
+  --problem-card-shadow: rgba(136, 19, 55, 0.25);
+  --problem-card-hover-shadow: rgba(136, 19, 55, 0.4);
+  
+  --problem-icon-bg: rgba(255, 255, 255, 0.1);
+  --problem-icon-glow: rgba(255, 255, 255, 0.2);
+  --problem-icon-color: #ffffff; /* White */
+}
+
+/* --- Section Layout & Background --- */
+.solution-section {
+  padding: 90px 20px;
+  background: var(--problem-bg);
+  position: relative;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+.solution-bg-pattern {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 1400px;
+  height: 1400px;
+  transform: translate(-50%, -50%);
+  background: radial-gradient(circle, rgba(185, 28, 28, 0.05), transparent 65%);
+  pointer-events: none;
+}
+
+.solution-container {
+  max-width: 840px; /* Increased slightly for larger text */
+  margin: 0 auto;
+  position: relative;
+  z-index: 1;
+}
+
+.solution-header {
+  text-align: center;
+  margin-bottom: 5rem; /* Increased spacing (80px) */
+}
+
+/* --- Typography --- */
+.solution-title {
+  font-size: 3.25rem; /* 52px - increased size */
+  font-weight: 800;
+  color: var(--problem-text-primary);
+  line-height: 1.25; /* Increased line-height */
+  letter-spacing: -0.025em;
+  margin: 0;
+}
+
+.highlight-solution {
+  color: var(--problem-text-accent);
+  font-weight: 800;
+}
+
+.wrong-text {
+  flex: 1;
+  font-size: 1.5rem; /* Increased from 1.25rem */
+  font-weight: 700;  /* Bold */
+  color: #ffffff;   /* White */
+  line-height: 1.4; 
+  margin: 0;
+}
+
+/* --- Card Layout & Styling --- */
+.wrong-solutions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem; /* 28px */
+  align-items: center;
+}
+
+.wrong-card {
+  width: 100%;
+  background: linear-gradient(150deg, var(--problem-card-bg-start), var(--problem-card-bg-end));
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1.75rem; /* 28px - modern radius */
+  padding: 2.5rem; /* 40px - larger internal padding */
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2rem; /* 32px */
+  box-shadow: 0 16px 32px -12px var(--problem-card-shadow);
+  cursor: default; 
+}
+
+/* Inner highlight effect */
+.wrong-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1.75rem;
+  padding: 1px;
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0));
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* --- Cross (❌) Icon Styling --- */
+.x-icon {
+  flex-shrink: 0;
+  width: 64px;   /* Large and dominant */
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--problem-icon-bg);
+  border-radius: 50%; /* Bold circular badge */
+  box-shadow: 0 0 24px 0 var(--problem-icon-glow); /* Soft glow */
+}
+
+.x-icon svg {
+  width: 32px; /* Large icon size */
+  height: 32px;
+  color: var(--problem-icon-color);
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 768px) {
+  .solution-section {
+    padding: 80px 1.5rem;
+  }
+  .solution-title {
+    font-size: 2.75rem; /* 44px */
+  }
+  .wrong-card {
+    padding: 2rem;
+    gap: 1.5rem;
+    border-radius: 1.5rem;
+  }
+  .x-icon {
+    width: 56px;
+    height: 56px;
+  }
+  .x-icon svg {
+    width: 28px;
+    height: 28px;
+  }
+  .wrong-text {
+    font-size: 1.125rem; /* 18px */
+  }
+}
+
+@media (max-width: 480px) {
+  .solution-section {
+    padding: 60px 1rem;
+  }
+  .solution-title {
+    font-size: 2.25rem; /* 36px */
+  }
+  .wrong-card {
+    padding: 1.5rem;
+    gap: 1rem;
+  }
+  .x-icon {
+    width: 48px;
+    height: 48px;
+  }
+  .x-icon svg {
+    width: 24px;
+    height: 24px;
+  }
+}

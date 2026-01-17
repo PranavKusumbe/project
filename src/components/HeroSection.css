@@ -1,0 +1,253 @@
+/* General Body & Font Imports */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --primary-text: #0f172a; /* Slate 900 */
+  --secondary-text: #475569; /* Slate 600 */
+  --accent-color: #3b82f6; /* Blue 500 */
+  --accent-hover: #2563eb; /* Blue 600 */
+  --light-bg: #f8fafc; /* Slate 50 */
+  --badge-bg: rgba(239, 246, 255, 0.7); /* Blue 50 with alpha */
+  --badge-text: #1e40af; /* Blue 800 */
+  --badge-border: #bfdbfe; /* Blue 200 */
+  --cta-text: #ffffff;
+}
+
+/* --- Base & Container --- */
+.hero-container {
+  display: flex;
+  align-items: center; /* Vertically center content */
+  justify-content: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 0 2rem;
+  background: linear-gradient(145deg, var(--light-bg) 0%, #eff6ff 100%); /* Soft blue to off-white */
+  position: relative;
+  overflow: hidden;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+
+.content-wrapper {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  max-width: 1200px;
+  z-index: 2;
+}
+
+.hero-text {
+  max-width: 680px; /* Constrain text width */
+  text-align: left;
+  z-index: 10;
+}
+
+/* --- Typography & Content Styling --- */
+.badge {
+  display: inline-block;
+  background-color: var(--badge-bg);
+  border: 1px solid var(--badge-border);
+  color: var(--badge-text);
+  padding: 0.5rem 1rem; /* 8px 16px */
+  border-radius: 9999px; /* Pill shape */
+  font-size: 0.875rem; /* 14px */
+  font-weight: 600; /* Semibold */
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 1.5rem; /* Consistent vertical rhythm */
+  backdrop-filter: blur(8px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.hero-heading {
+  font-size: 4.5rem; /* 72px */
+  font-weight: 800; /* Extra-bold for authority */
+  color: var(--primary-text);
+  line-height: 1.15; /* Breathable line-height */
+  margin-bottom: 1.5rem; /* 24px */
+  letter-spacing: -0.04em;
+}
+
+.hero-heading .highlight {
+  color: var(--accent-color); /* Contrasting accent color */
+}
+
+.hero-subheading {
+  font-size: 1.125rem; /* 18px */
+  font-weight: 400; /* Regular weight */
+  color: var(--secondary-text);
+  line-height: 1.7;
+  max-width: 580px; /* Slightly narrower for visual hierarchy */
+  margin-bottom: 2.5rem; /* 40px - clear separation */
+}
+
+/* --- CTA Form --- */
+.form-tagline {
+  font-size: 0.875rem; /* 14px */
+  font-weight: 500; /* Medium */
+  color: var(--secondary-text);
+  margin-bottom: 0.75rem; /* 12px */
+}
+
+.email-form {
+  display: flex;
+  align-items: center;
+  max-width: 500px;
+  background-color: #ffffff;
+  border-radius: 9999px; /* Pill-shaped component */
+  padding: 0.5rem; /* Inner padding for the "pill" */
+  border: 1px solid #e2e8f0; /* Slate 200 */
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+}
+
+.email-form:focus-within {
+  border-color: var(--accent-color);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.email-input {
+  flex-grow: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.75rem 1.25rem; /* Increased padding */
+  font-size: 1rem; /* 16px */
+  color: var(--primary-text);
+}
+
+.email-input::placeholder {
+  color: #94a3b8; /* Slate 400 */
+}
+
+.submit-button {
+  background-color: var(--accent-color);
+  color: var(--cta-text);
+  border: none;
+  padding: 0.875rem 1.75rem; /* 14px 28px - more visual weight */
+  border-radius: 9999px; /* Pill shape */
+  font-weight: 600; /* Semibold */
+  font-size: 1rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s ease-out;
+}
+
+.submit-button:hover {
+  background-color: var(--accent-hover);
+  transform: scale(1.03); /* Subtle hover state */
+  box-shadow: 0 10px 20px rgba(59, 130, 246, 0.25);
+}
+
+.submit-button:focus {
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.3);
+}
+
+
+/* --- Background Visuals --- */
+.hero-visual {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  pointer-events: none; /* Let clicks pass through */
+}
+
+.gradient-orb {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15; /* Softer, more subtle */
+  filter: blur(120px); /* More blurred */
+}
+
+.gradient-orb-1 {
+  width: 500px;
+  height: 500px;
+  top: -10%;
+  right: -5%;
+  background: #a5f3fc; /* Cyan 200 */
+}
+
+.gradient-orb-2 {
+  width: 450px;
+  height: 450px;
+  bottom: -15%;
+  left: 10%;
+  background: #bae6fd; /* Sky 200 */
+}
+
+.gradient-orb-3 {
+  width: 400px;
+  height: 400px;
+  bottom: 25%;
+  right: 20%;
+  background: #c7d2fe; /* Indigo 200 */
+}
+
+/* Hide navigation and other distracting elements for this specific hero view */
+.navbar, .floating-element {
+  display: none;
+}
+
+
+/* --- Responsive Design --- */
+@media (max-width: 1024px) {
+  .hero-container {
+    min-height: auto; /* Remove 100vh constraint */
+    padding-top: 8rem;
+    padding-bottom: 3rem; /* Reduce bottom padding */
+    align-items: flex-start;
+  }
+
+  .content-wrapper {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .hero-text {
+    text-align: center;
+    max-width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero-heading {
+    font-size: 3.5rem; /* 56px */
+  }
+
+  .hero-subheading {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-heading {
+    font-size: 2.75rem; /* 44px */
+  }
+
+  .hero-subheading {
+    font-size: 1rem; /* 16px */
+  }
+
+  /* Keep email form horizontal but compact */
+  .email-form {
+    max-width: 100%;
+    padding: 0.25rem 0.25rem 0.25rem 1rem; /* Smaller padding on mobile */
+  }
+
+  .email-input {
+    padding: 0.5rem 0.5rem; /* Reduce padding */
+    font-size: 0.95rem;
+    width: 100%; /* Take available space */
+    min-width: 0; /* Allow shrinking */
+  }
+
+  .submit-button {
+    padding: 0.75rem 1.25rem; /* Smaller button */
+    font-size: 0.95rem;
+  }
+}

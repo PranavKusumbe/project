@@ -1,0 +1,150 @@
+.revenue-section {
+  padding: 60px 20px 90px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8fafc 50%, #ffffff 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.revenue-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 20%, rgba(6, 182, 212, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(139, 92, 246, 0.04) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.revenue-container {
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.revenue-card {
+  background: #111827; /* Darker, cleaner dark blue/black (Gray 900) */
+  border: 1px solid rgba(255, 255, 255, 0.05); /* More subtle border */
+  border-radius: 40px;
+  padding: 80px 60px; /* More padding */
+  text-align: center;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); /* Stronger drop shadow for contrast against light bg */
+}
+
+.revenue-badge {
+  display: inline-block;
+  padding: 12px 28px;
+  background: white;
+  border: 2px solid #1f2937;
+  border-radius: 50px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1f2937;
+  margin-bottom: 40px;
+  cursor: default;
+  transition: all 0.3s ease;
+}
+
+.revenue-badge:hover {
+  background: white;
+  border-color: #1f2937;
+  color: #1f2937;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+
+.revenue-title {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: #ffffff;
+  line-height: 1.1;
+  margin: 0 0 24px 0;
+  letter-spacing: -0.02em;
+}
+
+.cyan-text {
+  background: linear-gradient(135deg, #22d3ee 0%, #06b6d4 50%, #0891b2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.revenue-description {
+  max-width: 800px;
+  margin: 0 auto 50px;
+}
+
+.revenue-details {
+  font-size: 1.125rem;
+  font-weight: 400;
+  color: #94a3b8; /* Slate 400 for better readability on dark */
+  margin: 0;
+  line-height: 1.6;
+}
+
+.companies-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px 40px; /* Increased spacing */
+  max-width: 800px;
+  margin: 0 auto;
+  justify-content: center;
+  align-items: center;
+}
+
+.revenue-industry-label {
+  width: 100%;
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: #64748b; /* Slate 500 */
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  margin-top: 16px;
+}
+
+.company-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.logo-text {
+  font-size: 1.125rem;
+  font-weight: 500;
+  color: #f1f5f9; /* Slate 100 - brighter white */
+  font-family: inherit;
+  transition: color 0.3s ease;
+}
+
+.company-logo:hover .logo-text {
+  color: #22d3ee;
+}
+
+@media (max-width: 768px) {
+  .revenue-section {
+    padding: 60px 16px;
+  }
+
+  .revenue-card {
+    padding: 48px 24px;
+    border-radius: 32px;
+  }
+  
+  .revenue-title {
+    font-size: 2.5rem;
+  }
+
+  .companies-grid {
+    gap: 12px 24px;
+  }
+  
+  .logo-text {
+    font-size: 1rem;
+  }
+}

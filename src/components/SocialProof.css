@@ -1,0 +1,199 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --sp-bg: #f8fafc; /* Slate 50 */
+  --sp-text-primary: #0f172a; /* Slate 900 */
+  --sp-text-secondary: #475569; /* Slate 600 */
+  --sp-dark-bg-start: #1e293b; /* Slate 800 */
+  --sp-dark-bg-end: #0f172a; /* Slate 900 */
+  --sp-pill-bg: rgba(255, 255, 255, 0.08);
+  --sp-pill-border: rgba(255, 255, 255, 0.15);
+  --sp-pill-hover-bg: rgba(255, 255, 255, 0.12);
+  --sp-pill-text: #f1f5f9; /* Slate 100 */
+}
+
+/* --- Section Container & Layout --- */
+.social-proof-section {
+  padding: 90px 20px;
+  background: var(--sp-bg);
+  position: relative;
+  overflow: hidden;
+  font-family: 'Inter', sans-serif;
+}
+
+/* Subtle background radial highlights */
+.social-proof-section::before {
+  content: '';
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(circle, rgba(67, 56, 202, 0.04), transparent 70%);
+  pointer-events: none;
+}
+.social-proof-section::after {
+  content: '';
+  position: absolute;
+  bottom: -20%;
+  right: -15%;
+  width: 900px;
+  height: 900px;
+  background: radial-gradient(circle, rgba(59, 130, 246, 0.05), transparent 70%);
+  pointer-events: none;
+}
+
+.social-proof-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.1fr; /* Two-column layout */
+  gap: 4rem; /* 64px */
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+/* --- Left Column: Typography --- */
+.sp-left {
+  text-align: left;
+}
+
+.sp-title {
+  font-size: 2.75rem; /* 44px */
+  font-weight: 800;
+  color: var(--sp-text-primary);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.sp-title .subtitle {
+  display: block;
+  font-weight: 500; /* Lighter weight */
+  color: var(--sp-text-secondary); /* Muted color */
+  margin-top: 0.5rem;
+}
+
+/* --- Right Column: Pills Container --- */
+.sp-right {
+  position: relative;
+  background: linear-gradient(155deg, var(--sp-dark-bg-start), var(--sp-dark-bg-end)); /* Dark gradient */
+  border-radius: 1.5rem; /* 24px */
+  padding: 2.5rem; /* 40px */
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25); /* Lift from page */
+}
+
+/* Inner glow effect */
+.sp-right::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 1.5rem;
+  padding: 1px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0));
+  -webkit-mask: 
+    linear-gradient(#fff 0 0) content-box, 
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+          mask-composite: exclude;
+  pointer-events: none;
+}
+
+.sp-pills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 1rem; /* 16px */
+}
+
+/* --- Industry Pills --- */
+.sp-industry-pill {
+  background: var(--sp-pill-bg);
+  border: 1px solid var(--sp-pill-border);
+  border-radius: 0.75rem; /* 12px */
+  padding: 1rem 1.25rem; /* Consistent padding */
+  color: var(--sp-pill-text);
+  font-size: 0.9375rem; /* 15px */
+  font-weight: 600; /* Semibold */
+  text-align: center;
+  backdrop-filter: blur(8px);
+  cursor: default; /* Change to pointer if interactive */
+  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* --- Responsive Design --- */
+@media (max-width: 960px) {
+  .social-proof-section {
+      padding-top: 40px !important; /* Force reduce top padding to bring it closer */
+      padding-bottom: 60px;
+  }
+  .social-proof-inner {
+    grid-template-columns: 1fr; /* Stack columns */
+    gap: 3rem;
+  }
+  .sp-left {
+    text-align: center;
+    position: relative;
+    z-index: 10;
+    min-height: auto;
+    opacity: 1 !important; /* Force visibility */
+    display: block;
+    margin-bottom: 30px; /* Increased margin */
+    padding-top: 20px; /* Ensure space from top */
+  }
+  .sp-title {
+    font-size: 2rem; /* Adjusted for mobile */
+    color: #0f172a !important; /* Force dark color */
+    display: block;
+    visibility: visible;
+  }
+}
+
+@media (max-width: 768px) {
+  .social-proof-section {
+    padding: 80px 1.5rem;
+  }
+
+  .sp-right {
+    /* Keep the background dark on mobile for visibility */
+    /* Remove padding override if it was removing padding too aggressively */
+    padding: 1.5rem; 
+    /* background: transparent; REMOVED to keep dark background */
+    /* box-shadow: none; REMOVED */
+    /* border-radius: 0; REMOVED */
+  }
+  
+  /* .sp-right::before { display: none; } REMOVED */
+
+  .sp-pills-grid {
+    grid-template-columns: 1fr 1fr; /* 2 columns exactly */
+    grid-auto-flow: row; /* wrap items */
+    grid-auto-columns: auto;
+    overflow-x: visible;
+    padding: 0;
+    margin: 0;
+    gap: 0.75rem;
+  }
+  .sp-pills-grid::-webkit-scrollbar {
+    display: none; 
+  }
+
+  .sp-industry-pill {
+    scroll-snap-align: none;
+    white-space: normal; /* allow text wrap */
+  }
+}
+
+@media (max-width: 480px) {
+    .social-proof-section {
+    padding: 60px 1rem;
+  }
+  .sp-right {
+    padding: 1.5rem;
+  }
+  .sp-pills-grid {
+    grid-template-columns: 1fr 1fr; /* 2 columns on mobile */
+    gap: 0.6rem;
+    padding: 0;
+    margin: 0;
+  }
+}
